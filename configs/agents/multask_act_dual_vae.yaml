@@ -1,0 +1,65 @@
+defaults:
+  - policy: detrvae_mask_dual
+
+_recursive_: false
+_target_: agents.policy.ACT2DMaskSparseDualPolicy
+
+# VAE type:
+use_DPMM: false  # from the main
+
+# backbone
+backbone: resnet18
+dilation: false
+position_embedding: sine
+
+# Transformer
+
+nheads: 8
+num_queries: ${chunk_size} # from the main
+pre_norm: false
+
+# enc_layers: 2
+# DPMM_dec_layers: 3
+# dec_layers: 7
+
+enc_layers: 4
+dec_layers: 7
+
+state_dim: ${state_dim}
+action_dim: ${action_dim}
+goal_dim: ${datasets.dataset.goal_dim}
+
+latent_dim: 10
+# just for r2s2r
+dim_feedforward: 512
+hidden_dim: 256
+dropout: 0.1
+
+temporal_agg: ${temporal_agg}  # from the main
+
+vq: ${use_vq}  # from the main
+
+camera_names: ${tasks.camera_names} # from the tasks
+
+
+# * Segmentation
+masks: false
+
+# lr
+lr: 5e-5
+lr_backbone: 1e-5
+
+weight_decay: ${weight_decay}  # from the main
+
+# loss
+kl_weight: 10
+recon_weight: 0.025
+# vae_weight: 1e-3
+vae_weight: 1.
+
+# for inference
+max_timesteps: ${tasks.episode_len}  # from the tasks
+mask_preprocessing: ${tasks.mask_preprocessing}  # from the tasks
+mask_mapping: ${tasks.mask_mapping}
+
+

@@ -1,0 +1,14 @@
+dataset_dir: 
+ - ./data_tmp/config_beaker_weight_3_stage_0617 #grasp_beaker_left_0612 #grasp_transbeaker_0526
+episode_len: 350
+mask_preprocessing: put_object
+sim_config: franka_sim.configs.config_new_beaker
+camera_names: 
+ - cam_high_seg
+# skill: grasp
+targets:
+ - transparent beaker
+ - square plate
+mask_mapping:
+ 1: 56
+ 2: 57

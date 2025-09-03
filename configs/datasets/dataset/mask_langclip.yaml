@@ -1,0 +1,14 @@
+
+_target_: dataset.episode_dataset.EpisodicDatasetTask #Multask_EpisodicDatasetMask
+_partial_: true
+_recursive_: false
+camera_names: ${tasks.camera_names}
+mask_process: ${tasks.mask_preprocessing}
+chunk_size: ${chunk_size}
+policy_class: ACT3D
+clip_generator:
+  _target_: dataset.clip_modules.clip_wrapper.clip_text_encoder
+  clip_model_name: ViT-B/32
+  device: cuda
+# skill: ${tasks.skill}
+goal_dim: 512 # 512 for clip text encoder

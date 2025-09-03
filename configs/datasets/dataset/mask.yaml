@@ -1,0 +1,7 @@
+
+_target_: dataset.episode_dataset.EpisodicDatasetMask
+_partial_: true
+camera_names: ${tasks.camera_names}
+mask_process: ${tasks.mask_preprocessing}
+chunk_size: ${chunk_size}
+policy_class: ACT3D

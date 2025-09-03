@@ -1,0 +1,34 @@
+defaults:
+  - base_multask  
+  - _self_
+  - environments: franka_sim
+
+ckpt_dir: null  # required
+ckpt_name: policy_best_seed_0.ckpt
+
+clip_generator:
+  _target_: dataset.clip_modules.clip_wrapper.clip_text_encoder
+  clip_model_name: ViT-B/32
+  device: cuda
+  
+roll_num: 10
+eval_seed: 1000
+onscreen_render: false
+n_cores: 1
+debug: false
+
+temporal_agg: false
+
+hydra:
+  run:
+    dir: ${ckpt_dir}/eval
+  job:
+    name: eval
+    chdir: False
+  sweep:
+    dir: ${ckpt_dir}/eval/sweeps
+    subdir: ${hydra.job.name}
+  job_logging:
+    root:
+      level: INFO
+

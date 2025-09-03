@@ -1,0 +1,11 @@
+_target_: environments.libero.LiberoSim
+
+num_rolls: ${roll_num}
+max_step_per_roll: ${tasks.episode_len}  # from the tasks
+debug: ${debug}
+n_cores: ${n_cores}  # from the eval
+task_suite: libero_object
+seed: ${eval_seed}  # from the main
+low_dim:
+  - gripper_states
+  - joint_states

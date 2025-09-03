@@ -1,0 +1,21 @@
+defaults:
+  - backbones: resnet_mask_sparse
+  - transformer: encoder_decoder
+  - encoder: default
+_target_: agents.detr_vae.DETRVAE_DUAL_Lang
+_recursive_: false
+
+state_dim: ${agents.state_dim} # from the main
+action_dim: ${agents.action_dim} # from the main
+goal_dim: ${agents.goal_dim} # from the main
+latent_dim: ${agents.latent_dim} # from the main
+num_queries: ${chunk_size} # from the main
+camera_names: 
+ - left
+ - right
+
+vq: ${use_vq}
+vq_class: ${vq_class}
+vq_dim: ${vq_dim}
+
+use_DPMM: false  # from the main

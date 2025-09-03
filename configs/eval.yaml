@@ -1,0 +1,29 @@
+defaults:
+  - base  
+  - _self_
+  - environments: franka
+
+ckpt_dir: null  # required
+ckpt_name: policy_best_seed_0.ckpt
+
+roll_num: 10
+eval_seed: 1000
+onscreen_render: false
+n_cores: 1
+debug: false
+
+temporal_agg: false
+
+hydra:
+  run:
+    dir: ${ckpt_dir}/eval
+  job:
+    name: eval
+    chdir: False
+  sweep:
+    dir: ${ckpt_dir}/eval/sweeps
+    subdir: ${hydra.job.name}
+  job_logging:
+    root:
+      level: INFO
+

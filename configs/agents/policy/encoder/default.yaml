@@ -1,0 +1,9 @@
+
+_target_: agents.detr_vae.build_encoder
+type: 'transformer'  # 'transformer' or 'MLP'
+hidden_dim: ${agents.hidden_dim} # from the main
+dropout: ${agents.dropout} # from the main
+nheads: ${agents.nheads} # from the main
+dim_feedforward: ${agents.dim_feedforward} # from the main
+pre_norm: ${agents.pre_norm} # from the main
+enc_layers: ${agents.enc_layers} # from the main

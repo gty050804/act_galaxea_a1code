@@ -1,0 +1,16 @@
+
+
+_target_: agents.backbone.Joiner
+_recursive_: false
+
+backbone: 
+  _target_: agents.backbone.BackboneMask
+  name: ${agents.backbone} # from the main
+  dilation: ${agents.dilation} # from the main
+  train_backbone: true
+  return_interm_layers: ${agents.masks}
+
+position_embedding:
+  _target_: agents.position_encoding.PositionEmbeddingSine
+  num_pos_feats: ${agents.hidden_dim} # from the main
+  normalize: true

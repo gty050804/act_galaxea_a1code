@@ -1,0 +1,14 @@
+defaults:
+  - detector: groundingdino
+_target_: environments.franka.FrankaReal
+_recursive_: false
+
+num_rolls: 1
+max_step_per_roll: ${tasks.episode_len}  # from the tasks
+debug: false
+n_cores: 1
+seed: 0  # from the main
+mode: left
+init_qpos: origin
+
+            

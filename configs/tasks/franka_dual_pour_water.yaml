@@ -1,0 +1,15 @@
+dataset_dir: 
+ - ./data_tmp/pour_water_0609
+episode_len: 350
+mask_preprocessing: pour_water
+sim_config: franka_sim.configs.config_fix_franka_transtube_beaker_put_dual
+camera_names: 
+ - cam_high_seg
+targets:
+ - yellow rack
+ - transparent chemistry test tube
+ - transparent chemistry beaker
+mask_mapping:
+ 1: 56
+ 2: 57
+ 3: 58

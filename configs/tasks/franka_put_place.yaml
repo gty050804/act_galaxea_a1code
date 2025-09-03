@@ -1,0 +1,14 @@
+dataset_dir: ./data_tmp/press_button0519
+episode_len: 250
+mask_preprocessing: objects_clip_sparse
+sim_config: null
+camera_names: 
+ - cam_high_seg
+targets:
+ - chemistry test tube
+ - rack
+mask_mapping:
+ 1: 56
+ 2: 57
+targets_map:
+  button: 56

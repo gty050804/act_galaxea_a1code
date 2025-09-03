@@ -1,0 +1,54 @@
+defaults:
+  - agents: act_mask
+  - tasks: franka_beaker
+  - datasets: r2s2r
+
+ckpt_dir: null  # required
+
+hydra:
+  run:
+    dir: ${ckpt_dir}
+  job:
+    name: train
+    chdir: False
+  sweep:
+    dir: ${ckpt_dir}/sweeps
+    subdir: ${hydra.job.name}
+
+# policy
+no_encoder: false
+use_vq: false
+use_DPMM: False
+vq_class: null
+vq_dim: null
+load_pretrain: false
+state_dim: 16
+action_dim: 16
+chunk_size: 32
+temporal_agg: false
+
+# not used now
+actuator_network_dir: null
+history_len: null
+future_len: null
+prediction_len: null
+
+# training cfgs
+num_steps: 50000
+eval_every: 1000000
+validate_every: 2000
+save_every: 2000
+
+
+batch_size: 16
+
+weight_decay: 1e-4
+lr_drop: 200
+clip_max_norm: 0.1
+
+
+seed: 0
+resume_ckpt_path: null
+
+
+

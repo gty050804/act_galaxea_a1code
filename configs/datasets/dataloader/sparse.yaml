@@ -1,0 +1,10 @@
+
+_target_: torch.utils.data.DataLoader
+_recursive_: true
+_partial_: true
+pin_memory: true
+num_workers: 8
+prefetch_factor: 2
+collate_fn: 
+  _target_: dataset.episode_dataset.collate_fn
+  _partial_: true

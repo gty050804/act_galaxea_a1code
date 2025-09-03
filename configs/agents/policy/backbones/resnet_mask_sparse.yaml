@@ -1,0 +1,3 @@
+_target_: agents.backbone.Backbone2DMaskSparse
+input_dim: ${datasets.dataset.element_dim}
+output_dim: ${agents.hidden_dim}  # from the main

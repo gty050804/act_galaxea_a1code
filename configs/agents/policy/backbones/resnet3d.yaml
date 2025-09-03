@@ -1,0 +1,5 @@
+_target_: agents.backbone.BackboneBBOX
+_recursive_: false
+
+input_dim: ${state_dim}  # from the main
+hidden_dim: ${agents.hidden_dim}  # from the main

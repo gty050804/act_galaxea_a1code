@@ -1,0 +1,7 @@
+dataset_dir: ./data_tmp/pick_up_the_salad_dressing_and_place_it_in_the_basket_demo
+episode_len: 500  # nouse
+mask_processing: one_object
+sim_config: null
+camera_names:
+  - agentview_rgb
+  - eye_in_hand_rgb

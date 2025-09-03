@@ -1,0 +1,19 @@
+dataset_dir: 
+ - ./data_tmp/grasp_beaker_left_0619
+ - ./data_tmp/grasp_beaker_right_0619
+ - ./data_tmp/grasp_dish_left_0619
+ - ./data_tmp/grasp_dish_right_0619
+ - ./data_tmp/grasp_injector_left_0627
+ - ./data_tmp/grasp_injector_right_0627
+episode_len: 500
+mask_preprocessing: put_object
+sim_config: franka_sim.configs.config_new_beaker
+camera_names: 
+ - cam_high_seg
+# skill: grasp
+targets:
+ - transparent beaker
+ - square plate
+mask_mapping:
+ 1: 56
+ 2: 57

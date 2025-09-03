@@ -1,0 +1,10 @@
+
+_target_: agents.transformer.Transformer
+d_model: ${agents.hidden_dim} 
+dropout: ${agents.dropout} # from the main
+nhead: ${agents.nheads} # from the main
+dim_feedforward: ${agents.dim_feedforward} # from the main
+num_encoder_layers: ${agents.enc_layers} # from the main
+num_decoder_layers: ${agents.dec_layers} # from the main
+normalize_before: ${agents.pre_norm} # from the main
+return_intermediate_dec: true

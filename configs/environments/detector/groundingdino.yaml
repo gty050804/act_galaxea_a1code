@@ -1,0 +1,11 @@
+defaults:
+ - tracker: eval_config
+
+_target_: environments.object_detect.detector.Detector
+_recursive_: false
+
+dino_model: /opt/conda/envs/pytorch/lib/python3.9/site-packages/groundingdino-0.1.0-py3.9-linux-x86_64.egg/groundingdino/config/GroundingDINO_SwinT_OGC.py
+dino_weights: /data/foundation_models/clicktracker/weights/groundingdino_swint_ogc.pth
+sam_weights: /data/foundation_models/clicktracker/mobile_sam.pt
+
+targets: ${tasks.targets}

@@ -1,0 +1,13 @@
+defaults:
+  - detector: detector_sim
+_target_: environments.franka.FrankaSim
+_recursive_: false
+
+num_rolls: 1
+max_step_per_roll: ${tasks.episode_len}  # from the tasks
+debug: ${debug}
+n_cores: 1
+seed: 0  # from the main
+config_path: ${tasks.sim_config}  # from the tasks
+
+            

@@ -1,0 +1,11 @@
+dataset_dir: 
+ - ./data_tmp/open_drag_cabinet_right0606
+episode_len: 250
+mask_preprocessing: cabinet
+sim_config: franka_sim.configs.config_new_open_door_right
+camera_names: 
+ - cam_high_seg
+targets:
+ - drag cabinet
+mask_mapping:
+ 1: 56

@@ -1,0 +1,16 @@
+defaults:
+  - backbones: resnet
+  - transformer: encoder_decoder
+  - encoder: default
+_target_: agents.detr_vae.DETRVAE
+_recursive_: false
+
+
+state_dim: ${agents.state_dim} # from the main
+action_dim: ${agents.action_dim} # from the main
+num_queries: ${chunk_size} # from the main
+camera_names: ${tasks.camera_names} # from the tasks
+
+vq: ${use_vq}
+vq_class: ${vq_class}
+vq_dim: ${vq_dim}

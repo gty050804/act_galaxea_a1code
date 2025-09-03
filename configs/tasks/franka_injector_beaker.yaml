@@ -1,0 +1,16 @@
+dataset_dir: 
+ - ./data_tmp/beaker_weight_3_stage_0617 #grasp_beaker_left_0612 #grasp_transbeaker_0526
+#  - ./data_tmp/grasp_trans_injector_beaker_0626
+ - ./data_tmp/shake_flask_0704
+episode_len: 500
+mask_preprocessing: put_object
+sim_config: franka_sim.configs.config_shake_flask
+camera_names: 
+ - cam_high_seg
+# skill: grasp
+targets:
+ - transparent beaker
+ - square plate
+mask_mapping:
+ 1: 56
+ 2: 57

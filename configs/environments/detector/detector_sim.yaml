@@ -1,0 +1,6 @@
+_target_: environments.object_detect.detector_sim.Detector
+_recursive_: false
+targets:
+  56: 1
+  57: 2
+  58: 3

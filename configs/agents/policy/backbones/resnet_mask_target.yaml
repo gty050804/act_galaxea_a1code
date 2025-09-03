@@ -1,0 +1,25 @@
+resnet: 
+  _target_: agents.backbone.BackboneMask
+  name: ${agents.backbone} # from the main
+  dilation: ${agents.dilation} # from the main
+  train_backbone: true
+  return_interm_layers: ${agents.masks}
+
+main_backbone:
+  _target_: agents.backbone.Joiner
+  _recursive_: false
+  _partial_: true
+  position_embedding:
+    _target_: agents.position_encoding.PositionEmbeddingSine
+    num_pos_feats: ${agents.hidden_dim} # from the main
+    normalize: true
+
+target_backbone:
+  _target_: agents.backbone.BackboneSpatialSoftmax
+  _recursive_: false
+  _partial_: true
+  
+
+
+
+

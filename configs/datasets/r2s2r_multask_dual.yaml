@@ -1,0 +1,19 @@
+defaults:
+  - dataset: mask_langclip_dual
+  - dataloader: sparse
+
+_target_: dataset.data_utils.load_data
+_recursive_: false
+
+camera_names: ${tasks.camera_names}  # from the tasks
+skip_mirrored_data: false
+dataset_dir: ${tasks.dataset_dir}  # from the tasks
+# task_name: libero
+stats_dir_l: null
+batch_size_train: ${batch_size}  # from the main
+batch_size_val: ${batch_size}  # from the main
+
+
+
+
+  
